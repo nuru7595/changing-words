@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Changing of Words — Master</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f0e6; --paper:#fffdf8; --ink:#1d2330; --mute:#6b7280; --line:#e6dfd0;
+  --nv:#0f766e; --vn:#b45309; --accent:#3b4fd8; --good:#15803d; --bad:#b91c1c;
+  --shadow:0 1px 2px rgba(30,25,10,.06),0 6px 20px rgba(30,25,10,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#12151c; --paper:#1a1f29; --ink:#e8eaf0; --mute:#9aa3b2; --line:#2a3140;
+    --nv:#2dd4bf; --vn:#fbbf24; --accent:#8b9bff; --good:#4ade80; --bad:#f87171;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.3);}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:160px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hind Siliguri','Noto Sans Bengali','Segoe UI',system-ui,sans-serif;font-size:16px;line-height:1.5}
+.serif{font-family:'Fraunces',Georgia,serif}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.titlebar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 6px}
+.titlebar h1{margin:0;font-size:20px;font-family:'Fraunces',Georgia,serif;letter-spacing:-.01em}
+.titlebar small{color:var(--mute);display:block;font-size:12px;font-family:'Hind Siliguri',sans-serif;font-weight:400}
+.prog{min-width:130px;text-align:right;font-size:12px;color:var(--mute)}
+.bar{height:7px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--nv),var(--accent));transition:width .35s}
+.tabs,.modes,.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0;scrollbar-width:none}
+.tabs::-webkit-scrollbar,.modes::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:7px 13px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+.btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:4px}
+.search{flex:1;min-width:150px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 12px;border-radius:12px;font:inherit;font-size:14px}
+.chips{padding:2px 0 10px}
+.chips a{flex:none;text-decoration:none;color:var(--ink);font-size:12.5px;border:1px solid var(--line);background:var(--paper);padding:3px 10px;border-radius:8px;font-weight:600}
+.chips a.nv{border-left:3px solid var(--nv)} .chips a.vn{border-left:3px solid var(--vn)}
+.chips a.done{opacity:.45;text-decoration:line-through}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:18px 0 6px}
+.how div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px;box-shadow:var(--shadow)}
+.how b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;margin-right:6px}
+.intro{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14.5px;margin:14px 0;box-shadow:var(--shadow)}
+.flow{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:17px;margin-top:6px}
+h2.sec{font-family:'Fraunces',Georgia,serif;font-size:21px;margin:30px 0 4px}
+h2.sec.nv{color:var(--nv)} h2.sec.vn{color:var(--vn)}
+.card{--ac:var(--nv);background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--ac);border-radius:16px;margin:14px 0;padding:14px 14px 10px;box-shadow:var(--shadow)}
+.card.vn{--ac:var(--vn)}
+.card.done{border-top-color:var(--good)}
+.card header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rn{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:15px;background:var(--ac);color:var(--bg);padding:2px 10px;border-radius:8px}
+.chip{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:22px;color:var(--ac)}
+.hd{flex:1;min-width:140px;font-size:14px;color:var(--mute);line-height:1.35}
+.cnt{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute)}
+.ma{border:1px dashed var(--ac);color:var(--ac);background:transparent;border-radius:9px;padding:3px 9px;font:inherit;font-size:12.5px;cursor:pointer}
+.note{margin:8px 0 0;font-size:13.5px;background:color-mix(in srgb,var(--ac) 10%,transparent);border-left:3px solid var(--ac);padding:6px 10px;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:8px;margin-top:12px}
+.p{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer;transition:background .15s,border-color .15s}
+.p:hover{border-color:var(--ac)}
+.side{flex:1;min-width:0}
+.side.b .en{color:var(--ac)}
+.arr{flex:none;color:var(--ac);font-size:18px;font-weight:700}
+.en{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:17px;word-break:break-word;display:block;transition:filter .2s}
+.bn{font-size:14px;opacity:.9;display:block;transition:filter .2s}
+.pos{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;padding:0 6px;border-radius:6px;margin-top:2px;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac)}
+.pos.v{background:color-mix(in srgb,#7c3aed 15%,transparent);color:#7c3aed}
+.pos.adj{background:color-mix(in srgb,#db2777 15%,transparent);color:#db2777}
+.tip{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.ok{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:transparent;font-size:15px;cursor:pointer;display:grid;place-items:center}
+.p.k{background:color-mix(in srgb,var(--good) 9%,transparent);border-color:color-mix(in srgb,var(--good) 40%,var(--line))}
+.p.k .ok{background:var(--good);border-color:var(--good);color:#fff}
+body.hide-b .p:not(.rev) .side.b .en,body.hide-b .p:not(.rev) .side.b .bn{filter:blur(8px);user-select:none}
+body.hide-a .p:not(.rev) .side.a .en,body.hide-a .p:not(.rev) .side.a .bn{filter:blur(8px);user-select:none}
+body.hide-bn .p:not(.rev) .bn{filter:blur(7px);user-select:none}
+.empty{text-align:center;color:var(--mute);padding:40px 0}
+#quiz{display:none;max-width:680px;margin:24px auto}
+.qbox{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.qctl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.qctl label{font-size:13px;color:var(--mute);display:block;margin-bottom:3px}
+select{width:100%;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit}
+.go{width:100%;padding:12px;border:0;border-radius:12px;background:var(--accent);color:#fff;font:inherit;font-weight:600;font-size:16px;cursor:pointer}
+.qh{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-bottom:10px}
+.qp{font-size:13px;color:var(--mute)}
+.qq{font-family:'Fraunces',Georgia,serif;font-size:28px;font-weight:700;margin:4px 0 16px;word-break:break-word}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.fb{margin-top:10px;font-size:14.5px}
+.nx{margin-top:12px;padding:10px 18px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);font:inherit;cursor:pointer}
+.miss{margin:10px 0;padding:0;list-style:none}
+.miss li{padding:7px 0;border-bottom:1px solid var(--line)}
+footer{text-align:center;color:var(--mute);font-size:12.5px;padding:30px 0 50px}
+@media print{.top,.how,.ma,.ok,#quiz{display:none!important}body{background:#fff}.card{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="top">
+ <div class="wrap">
+  <div class="titlebar">
+   <div><h1>Changing of Words<small>Functional English (Compulsory) · Hon's 2nd Year · Developing Vocabulary</small></h1></div>
+   <div class="prog"><span id="pt">0 / 0</span> মুখস্থ<div class="bar"><i id="pb"></i></div></div>
+  </div>
+  <div class="tabs" id="tabs">
+   <button class="btn on" data-cat="all">সব</button>
+   <button class="btn" data-cat="nv">Noun → Verb</button>
+   <button class="btn" data-cat="vn">Verb → Noun</button>
+   <button class="btn" data-cat="quiz">✎ Quiz</button>
+  </div>
+  <div class="row2" id="ctl">
+   <div class="modes" id="modes">
+    <button class="btn on" data-m="study">পড়ো</button>
+    <button class="btn" data-m="hide-b">Answer লুকাও</button>
+    <button class="btn" data-m="hide-a">প্রথম word লুকাও</button>
+    <button class="btn" data-m="hide-bn">বাংলা লুকাও</button>
+   </div>
+   <input class="search" id="q" type="search" placeholder="word / বাংলা খোঁজো…">
+  </div>
+  <div class="chips" id="chips"></div>
+ </div>
+</div>
+
+<div class="wrap">
+ <div class="intro" id="intro"><b>Changing of Words</b> বলতে একটি Word-কে এক Parts of Speech থেকে অন্য Parts of Speech-এ রূপান্তর করাকে বোঝায়। শব্দ সাধারণত এই Parts of Speech-গুলোর মধ্যে পরিবর্তিত হয়:
+  <div class="flow">noun ↔ verb ↔ adjective ↔ adverb</div></div>
+ <div class="how" id="how">
+  <div><b>1</b>প্রতিটা rule-এর formula আর note পড়ো, তারপর জোড়াগুলো দেখো।</div>
+  <div><b>2</b>"Answer লুকাও" দিয়ে নিজে বলো, তারপর জোড়ায় tap করে মেলাও।</div>
+  <div><b>3</b>পাকা হলে ✓ দাও — progress save থাকবে।</div>
+  <div><b>4</b>শেষে Quiz দিয়ে যাচাই করো।</div>
+ </div>
+ <div id="list"></div>
+ <div id="quiz"></div>
+</div>
+
+<script>
+/* base|বাংলা|derived|বাংলা|[basePOS: adj|v|n default]|[tip] */
+const R=[
+{d:'nv',n:1,f:'em + noun',t:"নিচের Noun-গুলোর আগে 'em' prefix যোগ করে verb গঠন করা হয়",note:'power → em + power = empower',w:`
+power|ক্ষমতা|empower|ক্ষমতাসম্পন্ন করা
+battle|যুদ্ধ|embattle|যুদ্ধ সজ্জিত করা
+plane|বিমান|emplane|বিমানে ওঠা
+bank|তীর|embank|বাঁধ দেওয়া
+bosom|বুক|embosom|আলিঙ্গন করা
+body|শরীর|embody|মূর্ত করা
+bloom|মুকুল|embloom|মুকুলিত হওয়া
+bitter|তিক্ত|embitter|তিক্ত করা|adj`},
+{d:'nv',n:2,f:'noun + ise',t:"Noun শব্দগুলোর শেষে 'ise' যোগ করে verb গঠন করা হয়",note:'শেষে y থাকলে y বাদ যায়: memory → memorise, apology → apologise',w:`
+memory|স্মৃতি|memorise|মুখস্থ করা
+sympathy|সহানুভূতি|sympathise|সহানুভূতি দেখানো
+equal|সমান|equalise|সমতা করা|adj
+local|স্থানীয়|localise|স্থানীয়করণ করা|adj
+authority|ক্ষমতা|authorise|অধিকার অর্পণ করা
+industrial|শিল্প সম্পর্কিত|industrialise|শিল্পায়িত করা|adj
+apology|ক্ষমা|apologise|ক্ষমা চাওয়া
+agony|যন্ত্রণা|agonise|যন্ত্রণা দেওয়া
+normal|স্বাভাবিক|normalise|স্বাভাবিক করা|adj
+civil|সভ্য|civilize|সভ্য করা|adj`},
+{d:'nv',n:3,f:'word + en',t:"কিছু কিছু Word-এর শেষে 'en' যোগ করে verb গঠন করা হয়",note:'deep → deepen · haste → hasten (t উচ্চারিত হয় না)',w:`
+deep|গভীর|deepen|গভীর করা|adj
+light|হালকা|lighten|হালকা করা|adj
+black|কালো|blacken|কালো করা|adj
+loose|ঢিলা|loosen|ঢিলা করা|adj
+height|উচ্চতা|heighten|উন্নত করা
+thick|পুরু|thicken|পুরু করা|adj
+broad|প্রশস্ত|broaden|প্রশস্ত করা|adj
+sweet|মিষ্টি|sweeten|মিষ্টি করা|adj
+haste|তাড়া|hasten|তাড়াতাড়ি করা
+tough|কঠিন|toughen|কঠিন করা|adj
+bright|উজ্জ্বল|brighten|উজ্জ্বল করা|adj
+strength|শক্তি|strengthen|শক্তিশালী করা`},
+{d:'nv',n:4,f:'vowel change',t:'কিছু শব্দের মধ্যে Vowel পরিবর্তন করে verb গঠন করা হয়',note:'শব্দের মাঝের স্বরধ্বনি (vowel) বদলে যায়: food → feed, gold → gild',w:`
+choice|পছন্দ|choose|পছন্দ করা
+food|খাদ্য|feed|খাওয়ানো
+sale|বিক্রি|sell|বিক্রয় করা
+blood|রক্ত|bleed|রক্তপাত হওয়া বা করা
+gold|স্বর্ণ|gild|সোনায় জড়ানো
+drop|বিন্দু|drip|বিন্দু বিন্দু করা
+knot|গিঁট|knit|গিঁট দেওয়া
+bond|বন্ধন|bind|বাঁধা`},
+{d:'nv',n:5,f:'word + ify / fy',t:'নিম্নলিখিত শব্দগুলোর সাথে ify/fy যোগ করে verb গঠন করা হয়',note:'example → exemplify · beauty → beautify (y → i + fy)',w:`
+example|উদাহরণ|exemplify|উদাহরণ দেওয়া
+gas|গ্যাস|gasify|গ্যাসে পরিণত করা
+ample|প্রচুর|amplify|ভাবসম্প্রসারণ করা|adj
+verse|কবিতা|versify|ছন্দবদ্ধ করা
+electric|বিদ্যুতিক|electrify|বিদ্যুতায়িত করা|adj
+rare|বিরল|rarify|বিরল করা|adj
+air|বাতাস|airify|বাতাসে পরিণত করা
+fruit|ফল|fruitify|সফল করা
+beauty|সৌন্দর্য|beautify|সুন্দর করা
+just|সত্যতা|justify|সত্যতা নির্ধারণ করা|adj
+class|শ্রেণি|classify|শ্রেণিবিভাগ করা
+vary|ভিন্ন|verify|যাচাই করা|v|বইয়ে এভাবেই আছে
+clear|পরিষ্কার|clarify|ব্যাখ্যা করা|adj`},
+{d:'nv',n:6,f:'be + word',t:"নিচের শব্দগুলোর আগে 'be' যোগ করে verb গঠন করা হয়",note:'night → be + night = benight',w:`
+fall|পতিত হওয়া|befall|ঘটা|v
+gloom|বিষাদ|begloom|বিষাদাচ্ছন্ন করা
+flower|ফুল|beflower|ফুলে আচ্ছাদিত করা
+night|রাত্রি|benight|তিমির আবৃত করা
+foul|কলুষিত|befoul|কলুষিত করা|adj
+quiet|শান্ত|bequiet|শান্ত হওয়া|adj
+head|মাথা|behead|শিরচ্ছেদ করা
+cloud|মেঘ|becloud|মেঘাচ্ছন্ন করা
+little|ছোটো|belittle|ছোটো করা|adj
+numb|অবশ|benumb|অবশ হওয়া/করা|adj
+late|বিলম্ব|belate|অতিরিক্তভাবে সময় কাটানো|adj
+fool|বোকা|befool|বোকা বানানো
+devil|শয়তান|bedevil|শয়তানি করা
+come|আসা|become|হওয়া|v
+dew|শিশির|bedew|শিশিরসিক্ত করা
+fit|উপযুক্ত|befit|মানানসই করা|adj`},
+{d:'nv',n:7,f:'word + e / i',t:'কিছু কিছু শব্দের শেষে e বা i যোগ করে verb গঠন করা হয়',note:'bath → bathe · thief → thieve · breath → breathe',w:`
+sooth|শান্ত|soothe|শান্ত করা
+bath|গোসল|bathe|গোসল করা
+cloth|বস্ত্র|clothe|পরিধান করা
+thief|চোর|thieve|চুরি করা
+breath|শ্বাস-প্রশ্বাস|breathe|শ্বাস-প্রশ্বাস নেওয়া
+knee|হাঁটু|kneel|হাঁটু গেড়ে বসা`},
+{d:'nv',n:8,f:'en + word',t:"নিম্নলিখিত Word-গুলোর আগে 'en' যোগ করে verb গঠন করা হয়",note:'act → en + act = enact (Rule-3-এর "word + en"-এর সাথে গুলিয়ো না)',w:`
+act|আইন|enact|আইনে পরিণত হওয়া
+large|বড়ো|enlarge|প্রসারিত করা|adj
+title|পদবি|entitle|উপাধি দেওয়া
+fold|ভাঁজ|enfold|ভাঁজ করা
+throne|সিংহাসন|enthrone|সিংহাসনে বসা
+danger|বিপদ|endanger|বিপদাপন্ন করা
+light|আলো|enlighten|আলোকিত করা
+chain|শৃঙ্খলা|enchain|শৃঙ্খলাবদ্ধ করা
+slave|দাস|enslave|দাসে পরিণত করা
+force|শক্তি|enforce|বল প্রয়োগ করা
+cage|পিঞ্জর|encage|পিঞ্জরাবদ্ধ করা
+rich|ধনী|enrich|ধনী করা|adj
+able|সমর্থ|enable|সমর্থ হওয়া|adj
+kindle|জ্বালানি|enkindle|জ্বালানো
+list|তালিকা|enlist|তালিকাভুক্ত করা
+chant|সংগীত|enchant|মুগ্ধ করা
+roll|তালিকা|enroll|তালিকাবদ্ধ করা`},
+
+{d:'vn',n:1,f:'de → sion / tion',t:'Verb-এর শেষে de থাকলে de-এর জায়গায় sion/tion যোগ করে noun গঠন করা হয়',note:'decide → deci + sion = decision',w:`
+provide|সঞ্চয় করা|provision|সঞ্চয়
+decide|স্থির করা|decision|সিদ্ধান্ত
+allude|উল্লেখ করা|allusion|উল্লেখ
+concede|স্বীকার করা|concession|অনুদান
+upgrade|মান উন্নয়ন করা|upgradation|মানোন্নয়ন|v|de নয়, তবু বইয়ে এই rule-এ আছে
+accede|দায়িত্ব গ্রহণ করা|accession|দায়িত্ব গ্রহণ`},
+{d:'vn',n:2,f:'verb + ment',t:'কোন কোন Verb-এর শেষে ment যোগ করে noun গঠন করা হয়',note:'agree → agreement · establish → establishment',w:`
+agree|রাজি হওয়া|agreement|সম্মতি
+enjoy|উপভোগ করা|enjoyment|উপভোগ
+employ|নিয়োগ করা|employment|নিয়োগ
+retire|অবসর নেওয়া|retirement|অবসর
+govern|শাসন করা|government|শাসন
+commit|সাধন করা|commitment|প্রতিজ্ঞা
+amuse|আনন্দ দেওয়া|amusement|আনন্দ
+improve|উন্নতি করা|improvement|উন্নতি
+establish|প্রতিষ্ঠা করা|establishment|প্রতিষ্ঠান
+better|ভালো করা|betterment|উন্নতি
+attach|জুড়ে দেওয়া|attachment|সংযুক্তি
+develop|উন্নয়ন করা|development|উন্নয়ন`},
+{d:'vn',n:3,f:'fy → faction / fication',t:'Verb-এর শেষে fy থাকলে তার জায়গায় faction/fication যোগ করে noun গঠন করতে হয়',note:'notify → noti + fication · satisfy → satis + faction',w:`
+notify|বিজ্ঞপ্তি দেওয়া|notification|বিজ্ঞপ্তি
+satisfy|সন্তুষ্ট করা|satisfaction|সন্তুষ্টি
+amplify|সম্প্রসারণ করা|amplification|সম্প্রসারণ
+pacify|প্রশমিত করা|pacification|প্রশমন
+classify|শ্রেণিবিন্যাস করা|classification|শ্রেণিবিন্যাস
+beautify|সুন্দর করা|beautification|সৌন্দর্য
+glorify|গৌরবান্বিত করা|glorification|গৌরবান্বিতকরণ
+simplify|সরল করা|simplification|সরলীকরণ
+deify|দেবত্ব আরোপ করা|deification|দেবত্ব আরোপণ
+verify|সত্যতা যাচাই করা|verification|সত্যতা
+falsify|মিথ্যা প্রতিপন্ন করা|falsification|মিথ্যা প্রমাণ
+gratify|খুশি করা|gratification|খুশিকরণ
+purify|পরিষ্কার করা|purification|পরিশোধন
+qualify|যোগ্য করা|qualification|যোগ্যতা`},
+{d:'vn',n:4,f:'various suffix',t:'Verb-এর সাথে বিভিন্ন suffix যোগ করে noun গঠন করা হয়',note:'এখানে কোনো একক নিয়ম নেই — প্রতিটা জোড়া আলাদা করে মুখস্থ করতে হবে।',w:`
+create|সৃষ্টি করা|creation|সৃষ্টি
+grow|জন্মানো|growth|বৃদ্ধি
+repeat|পুনঃউল্লেখ করা|repetition|পুনঃউল্লেখ
+vary|ভিন্ন হওয়া|variation|ভিন্নতা
+sell|বিক্রি করা|sale|বিক্রয়
+solve|সমাধান করা|solution|সমাধান
+mix|মিশানো|mixture|মিশ্রণ
+abolish|বিলুপ্ত করা|abolition|বিলোপসাধন
+please|সন্তুষ্ট হওয়া|pleasure|আনন্দ
+speak|বলা|speech|বক্তৃতা
+deceive|প্রতারণা করা|deception|প্রতারণা
+fail|ব্যর্থ হওয়া|failure|ব্যর্থতা
+sit|বসা|seat|আসন
+think|চিন্তা করা|thought|চিন্তা`},
+{d:'vn',n:5,f:'te / t → tion',t:'Verb-এর শেষে te/t থাকলে তার পরিবর্তে tion যোগ করে noun গঠন করা হয়',note:'expect → expect + ation · locate → loca + tion',w:`
+expect|আশা করা|expectation|প্রত্যাশা
+transport|বহন করা|transportation|বহন
+formulate|তৈরি করা|formulation|গঠন
+elevate|উন্নীত করা|elevation|উন্নয়ন
+select|পছন্দ করা|selection|পছন্দ
+abominate|ঘৃণা করা|abomination|ঘৃণা
+locate|স্থান নির্দেশ করা|location|অবস্থান
+elect|নির্বাচন করা|election|নির্বাচন
+transmute|রূপান্তর করা|transmutation|রূপান্তর
+invite|নিমন্ত্রণ করা|invitation|নিমন্ত্রণ
+affiliate|অন্তর্ভুক্ত করা|affiliation|অন্তর্ভুক্তি
+narrate|বর্ণনা করা|narration|বর্ণনা
+cultivate|আবাদ করা|cultivation|আবাদন
+accommodate|আবাসিত করা|accommodation|অস্থায়ী আবাস
+operate|চালানো|operation|চালনা
+connect|যুক্ত করা|connection|সংযোগ`}
+];
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let known=new Set(); try{known=new Set(JSON.parse(localStorage.getItem('cow_known')||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem('cow_known',JSON.stringify([...known]))}catch(e){}};
+const POS={n:'noun',v:'verb',adj:'adjective'};
+const groups=R.map((g,gi)=>({...g,gi,pairs:g.w.trim().split('\n').map((l,wi)=>{
+  const [a,abn,b,bbn,ap,tip]=l.split('|').map(x=>x.trim());
+  return{id:gi+'.'+wi,gi,a,abn,b,bbn,ap:ap||(g.d==='nv'?'n':'v'),bp:g.d==='nv'?'v':'n',tip}})}));
+const all=groups.flatMap(g=>g.pairs);
+const secName={nv:'Noun → Verb',vn:'Verb → Noun'};
+let state={cat:'all'};
+
+const pos=p=>`<span class="pos ${p}">${POS[p]}</span>`;
+function pairHTML(p){
+  return `<div class="p ${known.has(p.id)?'k':''}" data-id="${p.id}">
+   <div class="side a"><span class="en">${esc(p.a)}</span><span class="bn">${esc(p.abn)}</span>${pos(p.ap)}</div>
+   <div class="arr">→</div>
+   <div class="side b"><span class="en">${esc(p.b)}</span><span class="bn">${esc(p.bbn)}</span>${pos(p.bp)}${p.tip?`<span class="tip">💡 ${esc(p.tip)}</span>`:''}</div>
+   <button class="ok" aria-label="মুখস্থ">✓</button></div>`;
+}
+function render(){
+  const q=$('#q').value.trim().toLowerCase();
+  let html='',chips='',last='';
+  groups.forEach(g=>{
+    if(state.cat!=='all'&&g.d!==state.cat)return;
+    let ps=g.pairs;
+    if(q)ps=ps.filter(p=>[p.a,p.b].some(x=>x.toLowerCase().includes(q))||p.abn.includes(q)||p.bbn.includes(q));
+    if(!ps.length)return;
+    if(g.d!==last){html+=`<h2 class="sec ${g.d}">${secName[g.d]}</h2>`;last=g.d}
+    chips+=`<a href="#g${g.gi}" class="${g.d}" id="ch${g.gi}">${g.d==='nv'?'N→V':'V→N'} R${g.n}</a>`;
+    html+=`<section class="card ${g.d}" id="g${g.gi}"><header>
+      <span class="rn">Rule-${g.n}</span><span class="chip">${esc(g.f)}</span>
+      <div class="cnt"><span id="c${g.gi}"></span><button class="ma" data-g="${g.gi}">✓ সব</button></div></header>
+      <div class="hd" style="margin-top:6px">${esc(g.t)}</div>
+      <p class="note">${esc(g.note)}</p>
+      <div class="grid">${ps.map(pairHTML).join('')}</div></section>`;
+  });
+  $('#list').innerHTML=html||'<p class="empty">কিছু পাওয়া যায়নি।</p>';
+  $('#chips').innerHTML=chips;
+  updateProgress();
+}
+function updateProgress(){
+  groups.forEach(g=>{
+    const n=g.pairs.filter(p=>known.has(p.id)).length;
+    const c=$('#c'+g.gi);if(c)c.textContent=n+'/'+g.pairs.length;
+    const card=$('#g'+g.gi);if(card)card.classList.toggle('done',n===g.pairs.length);
+    const ch=$('#ch'+g.gi);if(ch)ch.classList.toggle('done',n===g.pairs.length);
+  });
+  const n=all.filter(p=>known.has(p.id)).length;
+  $('#pt').textContent=n+' / '+all.length;
+  $('#pb').style.width=(100*n/all.length)+'%';
+}
+$('#list').addEventListener('click',e=>{
+  const ma=e.target.closest('.ma');
+  if(ma){
+    const g=groups[+ma.dataset.g];const allK=g.pairs.every(p=>known.has(p.id));
+    g.pairs.forEach(p=>allK?known.delete(p.id):known.add(p.id));
+    save();$$('#g'+g.gi+' .p').forEach(el=>el.classList.toggle('k',known.has(el.dataset.id)));updateProgress();return;
+  }
+  const row=e.target.closest('.p');if(!row)return;
+  if(e.target.closest('.ok')){
+    const id=row.dataset.id;known.has(id)?known.delete(id):known.add(id);
+    row.classList.toggle('k',known.has(id));save();updateProgress();
+  } else row.classList.toggle('rev');
+});
+$('#tabs').addEventListener('click',e=>{
+  const b=e.target.closest('.btn');if(!b)return;
+  $$('#tabs .btn').forEach(x=>x.classList.toggle('on',x===b));
+  const c=b.dataset.cat,isQ=c==='quiz';
+  $('#list').style.display=isQ?'none':'';$('#quiz').style.display=isQ?'block':'none';
+  ['#ctl','#chips','#how','#intro'].forEach(s=>$(s).style.display=isQ?'none':'');
+  if(isQ)quizHome();else{state.cat=c;render();window.scrollTo({top:0})}
+});
+$('#modes').addEventListener('click',e=>{
+  const b=e.target.closest('.btn');if(!b)return;
+  $$('#modes .btn').forEach(x=>x.classList.toggle('on',x===b));
+  document.body.classList.remove('hide-a','hide-b','hide-bn');
+  if(b.dataset.m!=='study')document.body.classList.add(b.dataset.m);
+  $$('.p.rev').forEach(x=>x.classList.remove('rev'));
+});
+$('#q').addEventListener('input',render);
+
+/* ---------- QUIZ ---------- */
+let Q=null;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ruleLabel=g=>`Rule-${g.n}: ${g.f}`;
+function quizHome(){
+  $('#quiz').innerHTML=`<div class="qbox"><h2 class="serif" style="margin:0 0 4px">নিজেকে যাচাই করো</h2>
+  <p style="margin:0;color:var(--mute);font-size:14px">প্রতি round-এ ১০টি প্রশ্ন। ভুলগুলো শেষে আবার করা যাবে।</p>
+  <div class="qctl"><div><label>কোন অংশ থেকে</label><select id="qs"><option value="all">সব</option><option value="unknown">যেগুলো এখনো ✓ দিইনি</option><option value="nv">শুধু Noun → Verb</option><option value="vn">শুধু Verb → Noun</option></select></div>
+  <div><label>প্রশ্নের ধরন</label><select id="qt"><option value="mix">মিশ্র</option><option value="fwd">Word → নতুন word</option><option value="back">নতুন word → আসল word</option><option value="mean">নতুন word → বাংলা অর্থ</option><option value="rule">Word → কোন Rule</option></select></div></div>
+  <button class="go" id="qgo">শুরু করো</button></div>`;
+  $('#qgo').onclick=()=>{
+    const sc=$('#qs').value,ty=$('#qt').value;
+    const pool=all.filter(p=>sc==='all'||(sc==='unknown'?!known.has(p.id):groups[p.gi].d===sc));
+    if(pool.length<4){alert('এই বাছাইয়ে যথেষ্ট word নেই — অন্য option বেছে নাও।');return}
+    Q={list:shuffle(pool).slice(0,10),ty,i:0,score:0,miss:[]};nextQ();
+  };
+}
+function opts(ans,key,pool){
+  const set=new Set([ans]);
+  for(const x of shuffle(pool)){if(set.size>=4)break;set.add(key(x))}
+  return shuffle([...set]);
+}
+function nextQ(){
+  if(Q.i>=Q.list.length)return endQ();
+  const p=Q.list[Q.i],g=groups[p.gi];
+  let t=Q.ty==='mix'?shuffle(['fwd','back','mean','rule'])[0]:Q.ty;
+  const samePool=all.filter(x=>groups[x.gi].d===g.d);
+  let prompt,label,ans,os;
+  if(t==='fwd'){label=g.d==='nv'?'এই noun/adjective থেকে verb কোনটি হবে?':'এই verb থেকে noun কোনটি হবে?';prompt=p.a;ans=p.b;os=opts(ans,x=>x.b,samePool.filter(x=>x.b!==ans))}
+  else if(t==='back'){label='এটি কোন word থেকে তৈরি?';prompt=p.b;ans=p.a;os=opts(ans,x=>x.a,samePool.filter(x=>x.a!==ans))}
+  else if(t==='mean'){label='এর বাংলা অর্থ কী?';prompt=p.b;ans=p.bbn;os=opts(ans,x=>x.bbn,samePool.filter(x=>x.bbn!==ans))}
+  else{label='এই রূপান্তরে কোন Rule খাটে?';prompt=p.a+' → '+p.b;ans=ruleLabel(g);
+    os=opts(ans,x=>x,groups.filter(x=>x.d===g.d&&x!==g).map(ruleLabel))}
+  $('#quiz').innerHTML=`<div class="qbox"><div class="qh"><span>প্রশ্ন ${Q.i+1}/${Q.list.length}</span><span>স্কোর ${Q.score}</span></div>
+  <div class="qp">${label}</div><div class="qq">${esc(prompt)}</div>
+  <div id="ops">${os.map(o=>`<button class="opt" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="fb" id="fb"></div></div>`;
+  $$('#ops .opt').forEach(b=>b.onclick=()=>{
+    const ok=b.dataset.v===ans;
+    $$('#ops .opt').forEach(x=>{x.disabled=true;if(x.dataset.v===ans)x.classList.add('right')});
+    if(!ok){b.classList.add('wrong');Q.miss.push(p)}else Q.score++;
+    $('#fb').innerHTML=`${ok?'✅ ঠিক!':'❌ ভুল।'} <b class="serif">${esc(p.a)} → ${esc(p.b)}</b> (${esc(p.abn)} → ${esc(p.bbn)}) · <span style="color:var(--mute)">${esc(ruleLabel(g))}</span>
+    <br><button class="nx" id="nx">${Q.i+1<Q.list.length?'পরের প্রশ্ন →':'ফলাফল দেখো'}</button>`;
+    $('#nx').onclick=()=>{Q.i++;nextQ()};
+  });
+}
+function endQ(){
+  const n=Q.list.length;
+  $('#quiz').innerHTML=`<div class="qbox"><h2 class="serif" style="margin:0">${Q.score} / ${n}</h2>
+  <p style="color:var(--mute);margin:4px 0 0">${Q.score===n?'দারুণ! সব ঠিক 🎉':Q.score>=n*0.7?'ভালো হয়েছে — ভুলগুলো আবার দেখো।':'আরেকবার পড়ে আবার চেষ্টা করো।'}</p>
+  ${Q.miss.length?`<h3 style="margin:16px 0 4px">যেগুলো ভুল হয়েছে</h3><ul class="miss">${Q.miss.map(p=>`<li><b class="serif">${esc(p.a)} → ${esc(p.b)}</b> — ${esc(p.bbn)} <span style="color:var(--mute)">· ${esc(ruleLabel(groups[p.gi]))}</span></li>`).join('')}</ul><button class="go" id="rm" style="margin-bottom:8px">শুধু ভুলগুলো আবার করো</button>`:''}
+  <button class="go" id="qa" style="background:var(--ink);color:var(--bg)">নতুন round</button></div>`;
+  if(Q.miss.length)$('#rm').onclick=()=>{Q={list:shuffle(Q.miss),ty:Q.ty,i:0,score:0,miss:[]};nextQ()};
+  $('#qa').onclick=quizHome;
+}
+render();
+</script>
+</body>
+</html>
